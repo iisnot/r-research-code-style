@@ -1,6 +1,6 @@
 ---
 name: r-research-code-style
-description: Write, review, refactor, or explain research R scripts using the user's tidy code style, clear Chinese explanations of research decisions, direct readable code, traceable names, and checks at meaningful processing stages. Applies to research R code; choose methods, packages, functions, and data structures according to the task rather than a fixed implementation recipe.
+description: Write, review, refactor, or explain research R scripts using the user's tidy code style, clear Chinese explanations of research decisions, and checks at meaningful processing stages. Also guide interactive R analysis and evidence-based human review.
 metadata:
   agent_created: true
 ---
@@ -207,6 +207,15 @@ print(c(n_before = nrow(yield_weather_joined), n_after = nrow(yield_maize_model_
 技术检查与研究口径的证据分别报告。键唯一、单位合法、公式一致或地图连接成功，
 只支持对应技术性质，不能替代历史行政范围可比性、作物分项完整性或来源定义的核实。
 
+## 交互式分析与人工审阅
+
+- 用户偏好先看视觉信息。交互式分析首页先展示可操作的异常摘要和待审数量，再按问题选用趋势图、地图或原值与候选值对照。图表和记录列表联动，点选异常可看到变化范围、关键数值和原始证据。少量问题可用简洁对照表。
+- 把需要用户判断的事项放在首屏，并在交付消息中直接列出最重要的待决问题。每项写清问题、影响范围、待选结论及证据位置。按影响排序，显示状态文字和数量，用颜色辅助识别。用户从概要即可定位到对应记录和原始来源。
+- 需要逐项选择时提供可见的按键提示和等效的鼠标操作。可用 ↑/↓ 切换记录，数字键选择当前选项，Enter 确认，撤销键恢复上一次选择。按键仅在审阅区域生效，输入文字时暂停记录快捷键。选项、当前焦点和提交状态应清晰可见。
+- 以可复核的准确度指标支持快速审核。用独立核验样本验证指标，注明正确判据、样本数和适用范围。例如，某类匹配的已核对样本中，正确记录数除以样本数可以估计该类建议的正确率。原始相似度和模型自报分数可用于排序。
+- 经核验的准确度达到 0.95 且当前证据一致时，预填可修改的默认建议，并显示依据、指标和「待人工确认」状态，供用户集中浏览和抽查。低于门槛、指标无法核验、证据缺失或冲突的记录进入「待人工判断」，由用户选择结论。0.95 用于审阅分流，认定记录有误仍以实际证据为依据。
+- 保留原值、默认建议、人工结论及证据引用，支持按状态筛选和回看已审记录。默认建议只影响审阅界面的预选状态。正式数据的写回仍遵循当前任务的授权和项目规则。
+
 ## 审查与交付
 
 按实际影响排列问题：研究结论和数据完整性优先，再考虑可复现性、实现与代码风格。
@@ -221,3 +230,4 @@ print(c(n_before = nrow(yield_weather_joined), n_after = nrow(yield_maize_model_
 - 重点表是否按问题选列，并能定位到处理前后值与原始依据？
 - 是否交代异常完整范围、正常样例的选样方式及具体核对步骤？
 - 是否区分技术验证通过与研究口径仍待核实，并如实标注未执行检查？
+- 交互式交付是否在首屏和消息中指出待决问题，并验证键盘切换、确认和撤销？
